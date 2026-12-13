@@ -1,0 +1,17 @@
+{
+  "name": "LevelUp \u2014 Your Real-Life RPG",
+  "short_name": "LevelUp",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f4f8",
+  "theme_color": "#211e30",
+  "description": "Turn your real-life goals into an RPG adventure.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171526"><meta name="description" content="LevelUp — turn real-life goals into an RPG adventure.">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+<title>LevelUp — Your Adventure</title>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">✦</div><div><b>LEVELUP</b><small>YOUR REAL-LIFE RPG</small></div></div>
+  <div class="profile-mini"><div class="avatar" id="sideAvatar">🧙🏻‍♀️</div><div><b id="sideName">Adventurer</b><small id="sideRank">The Initiate · Lv 1</small></div></div>
+  <nav id="nav">
+    <button class="nav-item active" data-page="home">⌂ <span>Home</span></button>
+    <button class="nav-item" data-page="quests">⚔ <span>Quest journal</span><i id="questCount">0</i></button>
+    <button class="nav-item" data-page="world">✧ <span>World map</span></button>
+    <button class="nav-item" data-page="challenges">☼ <span>Daily challenges</span></button>
+    <button class="nav-item" data-page="rewards">♜ <span>Achievements</span></button>
+    <button class="nav-item" data-page="character">♙ <span>Character</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="mini-tip">✦ <span>Small steps become legendary journeys.</span></div><small>LEVELUP · VERSION 2.0</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow" id="dateLabel">YOUR ADVENTURE</span><h1 id="pageTitle">Welcome back, Adventurer</h1></div><div class="top-actions"><div class="currency">✧ <b id="gemCount">0</b> <small>gems</small></div><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button></div></header>
+<section id="page-home" class="page active">
+  <div class="hero-grid">
+    <article class="hero-card">
+      <div class="hero-copy"><span class="eyebrow gold">✦ YOUR JOURNEY CONTINUES</span><h2 id="heroGreeting">Every legend starts somewhere.</h2><p>Make a little progress today. Your world grows with you.</p><button class="primary" data-goto="quests">Explore your quests <span>→</span></button></div>
+      <div class="hero-art"><div class="moon"></div><div class="mountain m1"></div><div class="mountain m2"></div><div class="tower">♜</div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
+    </article>
+    <article class="level-card"><div class="card-top"><span>CHARACTER LEVEL</span><span class="level-icon">✧</span></div><div class="level-number"><strong id="levelNum">1</strong><div><b id="rankName">The Initiate</b><small id="xpLine">0 / 100 XP to next level</small></div></div><div class="progress-track"><div id="xpBar" class="progress-fill"></div></div><div class="level-foot"><span id="totalXp">0 total XP</span><span id="nextXp">100 XP to go</span></div><div class="level-perk">✦ <span id="levelHint">Your adventure is just beginning.</span></div></article>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card"><span class="stat-icon lavender">⚔</span><div><small>ACTIVE QUESTS</small><b id="activeCount">0</b></div></div>
+    <div class="stat-card"><span class="stat-icon mint">✓</span><div><small>QUESTS COMPLETED</small><b id="doneCount">0</b></div></div>
+    <div class="stat-card"><span class="stat-icon peach">✧</span><div><small>GEMS EARNED</small><b id="homeGems">0</b></div></div>
+    <div class="stat-card"><span class="stat-icon blue">♜</span><div><small>ACHIEVEMENTS</small><b id="badgeCount">0</b></div></div>
+  </div>
+  <div class="section-heading"><div><span class="eyebrow">THE NEXT CHAPTER</span><h2>Your active quests</h2></div><button class="text-btn" data-goto="quests">View journal →</button></div>
+  <div id="homeQuests" class="quest-grid"></div>
+  <div class="bottom-grid"><article class="panel"><div class="section-heading compact"><div><span class="eyebrow">TODAY</span><h2>Daily challenges</h2></div><button class="text-btn" data-goto="challenges">All challenges →</button></div><div id="homeChallenges"></div></article><article class="panel world-preview"><span class="eyebrow">YOUR REALM</span><h2 id="realmTitle">A quiet beginning</h2><p id="realmText">Your realm is waiting for its first landmark.</p><div class="realm-scene"><span class="realm-star">✦</span><span class="realm-house">⌂</span><span class="realm-tree">♠</span><span class="realm-tree t2">♠</span></div><button class="text-btn" data-goto="world">Visit your world →</button></article></div>
+</section>
+<section id="page-quests" class="page">
+  <div class="page-intro"><div><span class="eyebrow">YOUR JOURNEY LOG</span><h2>Quest journal</h2><p>Big goals, broken into satisfying little victories.</p></div><button class="primary" id="addQuestBtn">＋ Create a quest</button></div>
+  <div class="filters" id="questFilters"><button class="filter active" data-filter="All">All quests</button><button class="filter" data-filter="Reading">Reading</button><button class="filter" data-filter="Courses">Courses</button><button class="filter" data-filter="Skills">Skills</button><button class="filter" data-filter="Completed">Completed</button></div>
+  <div id="questList" class="quest-grid"></div>
+</section>
+<section id="page-world" class="page">
+  <div class="page-intro"><div><span class="eyebrow">A PLACE THAT GROWS WITH YOU</span><h2>Your evolving realm</h2><p>Every completed quest helps your world flourish. No progress is wasted.</p></div></div>
+  <div class="world-banner"><div><span class="eyebrow gold">YOUR PERSONAL KINGDOM</span><h2 id="worldName">The Wayfarer's Vale</h2><p id="worldDescription">A small haven with room for all the things you're becoming.</p><div class="world-level">REALM STAGE <b id="realmStage">1 · Hidden Haven</b></div></div><div class="big-world"><div class="world-sun"></div><div class="world-mountain"></div><div class="world-castle">♜</div><div class="world-forest">♠ ♠ ♠</div><div class="world-water"></div></div></div>
+  <div class="section-heading"><div><span class="eyebrow">LANDMARKS</span><h2>Places you've awakened</h2></div></div><div id="landmarks" class="landmark-grid"></div>
+  <div class="panel world-note"><b>How your realm evolves</b><p>Complete quests to earn realm energy. As your total completed quests grow, new landmarks appear. Your progress is saved on this device.</p></div>
+</section>
+<section id="page-challenges" class="page">
+  <div class="page-intro"><div><span class="eyebrow">A FRESH CHANCE EACH DAY</span><h2>Daily challenges</h2><p>Small optional missions. Choose a pace that feels good, not punishing.</p></div><div class="streak-pill">✦ <b id="streakCount">0</b> day streak</div></div>
+  <div class="challenge-banner"><div><span class="eyebrow gold">TODAY'S ADVENTURE</span><h2>One step is still progress.</h2><p>Complete any challenge to collect a little bonus XP and gems.</p></div><div class="challenge-sun">☼</div></div>
+  <div id="challengeList" class="challenge-list"></div>
+  <p class="muted-note">Challenges refresh daily. Missed days don't remove your levels, achievements or previously earned rewards.</p>
+</section>
+<section id="page-rewards" class="page">
+  <div class="page-intro"><div><span class="eyebrow">PROOF OF YOUR PROGRESS</span><h2>Achievements</h2><p>Collect keepsakes from the chapters you've completed.</p></div></div>
+  <div class="achievement-summary"><div><small>UNLOCKED</small><b id="unlockedCount">0 / 8</b></div><div class="achievement-track"><div id="achievementBar"></div></div></div>
+  <div id="achievementGrid" class="achievement-grid"></div>
+</section>
+<section id="page-character" class="page">
+  <div class="page-intro"><div><span class="eyebrow">THE HERO OF THIS STORY</span><h2>Your character</h2><p>Make this adventurer feel like yours.</p></div></div>
+  <div class="character-layout"><article class="character-card"><div class="character-glow"></div><div class="character-avatar" id="bigAvatar">🧙🏻‍♀️</div><h2 id="characterNameDisplay">Adventurer</h2><span class="rank-chip" id="characterRank">The Initiate · Level 1</span><div class="character-stats"><div><b id="charXp">0</b><small>XP</small></div><div><b id="charDone">0</b><small>Quests</small></div><div><b id="charGems">0</b><small>Gems</small></div></div></article>
+  <article class="panel character-edit"><span class="eyebrow">IDENTITY</span><h2>Customise your hero</h2><label>Character name<input id="nameInput" maxlength="24" placeholder="Choose a name"></label><label>Choose an avatar<div class="avatar-picker" id="avatarPicker"><button data-avatar="🧙🏻‍♀️">🧙🏻‍♀️</button><button data-avatar="🧝🏻‍♀️">🧝🏻‍♀️</button><button data-avatar="🧚🏻‍♀️">🧚🏻‍♀️</button><button data-avatar="🧑🏻‍🚀">🧑🏻‍🚀</button><button data-avatar="🦊">🦊</button><button data-avatar="🐉">🐉</button></div></label><button class="primary" id="saveCharacter">Save character</button></article></div>
+</section>
+<footer>LEVELUP · Your real life. Your adventure. <span>Progress saved on this device</span></footer>
+</main>
+</div>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home">⌂<small>Home</small></button><button data-page="quests">⚔<small>Quests</small></button><button data-page="world">✧<small>World</small></button><button data-page="challenges">☼<small>Daily</small></button><button data-page="character">♙<small>Hero</small></button></nav>
+<div class="modal-backdrop" id="questModal"><form class="modal" id="questForm"><div class="modal-head"><div><span class="eyebrow">BEGIN A NEW CHAPTER</span><h2>Create a quest</h2></div><button type="button" class="icon-btn" id="closeModal">✕</button></div><label>Quest title<input id="qName" required maxlength="70" placeholder="e.g. Finish Atomic Habits"></label><div class="form-row"><label>Category<select id="qCategory"><option>Reading</option><option>Courses</option><option>Skills</option></select></label><label>Tracking unit<input id="qUnit" required value="pages" placeholder="pages, lessons, hours..."></label></div><div class="form-row"><label>Total target<input id="qTarget" type="number" min="1" required value="200"></label><label>Starting progress<input id="qProgress" type="number" min="0" value="0"></label></div><label>Why does this matter? <small>(optional)</small><textarea id="qWhy" rows="2" placeholder="A little reminder for future you..."></textarea></label><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Create quest ✦</button></div></form></div>
+<div class="modal-backdrop" id="progressModal"><form class="modal" id="progressForm"><div class="modal-head"><div><span class="eyebrow">LOG A VICTORY</span><h2 id="progressTitle">Update progress</h2></div><button type="button" class="icon-btn" id="closeProgress">✕</button></div><input type="hidden" id="progressId"><label>How much did you complete?<input id="progressAmount" type="number" min="0.01" step="any" required></label><label>Note <small>(optional)</small><textarea id="progressNote" rows="2" placeholder="What did you learn or accomplish?"></textarea></label><div class="modal-actions"><button type="button" class="secondary" id="cancelProgress">Cancel</button><button class="primary" type="submit">Save progress ✦</button></div></form></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
